@@ -111,4 +111,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #95D2AC;outline-offset:2p
 </script>
 </body></html>'''
 page=page.replace('__DATA__',data).replace('__KEY__',json.dumps(str(key)).replace('<','\\u003c'))
+# Use the supplied official poster when available; retain the text notice as a fallback.
+poster_path = next((p / 'christmas-poster.webp' for p in (banner_dir, *banner_dir.parents) if (p / 'christmas-poster.webp').is_file()), None)
+if poster_path is not None:
+    import base64
+    poster_data = base64.b64encode(poster_path.read_bytes()).decode('ascii')
+    start = page.index('<dialog id="christmas-notice"')
+    end = page.index('<div class="event-actions">', start)
+    page = page[:start] + (
+        '<dialog id="christmas-notice" aria-label="송파구 지역상권 상생 이벤트">'
+        '<div class="event-poster"><img src="data:image/webp;base64,' + poster_data +
+        '" alt="2026 롯데타운 크리스마스 마켓 연계 송파구 지역상권 상생 이벤트. 당일 3만원 이상 구매 영수증 인증, 매일 선착순 100명. 2026년 11월 19일부터 2027년 1월 3일까지."></div>'
+    ) + page[end:]
+    page = page.replace(
+        '</style></head>', 
+        '#christmas-notice{width:min(560px,calc(100% - 24px));max-height:min(85vh,820px);margin:8px auto auto}.event-poster{padding:0;background:#101738}.event-poster img{display:block;width:100%;height:auto}.event-actions{position:sticky;bottom:0;z-index:2}@media(max-width:600px){#christmas-notice{max-height:min(78vh,650px)}.event-actions{padding:8px;gap:5px}.event-actions button{font-size:13px;padding:9px 5px}}</style></head>', 1)
 components.html(page,height=1100,scrolling=True)
