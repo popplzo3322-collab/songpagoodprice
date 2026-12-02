@@ -11,7 +11,8 @@ st.markdown("""<style>
 @media(max-width:680px){[data-testid="stMainBlockContainer"], [data-testid="stMain"] .block-container {padding-top:.65rem !important;}}
 </style>""", unsafe_allow_html=True)
 # Responsive banner, with a safe title fallback if the asset is not present.
-banner_path = pathlib.Path(__file__).resolve().parent / 'songpa-banner.webp'
+banner_dir = pathlib.Path(__file__).resolve().parent
+banner_path = next((p / 'songpa-banner.webp' for p in (banner_dir, *banner_dir.parents) if (p / 'songpa-banner.webp').is_file()), banner_dir / 'songpa-banner.webp')
 if banner_path.is_file():
     import base64
     banner_data = base64.b64encode(banner_path.read_bytes()).decode('ascii')
