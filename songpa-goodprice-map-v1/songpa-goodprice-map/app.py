@@ -10,7 +10,18 @@ st.markdown("""<style>
 [data-testid="stMainBlockContainer"], [data-testid="stMain"] .block-container {padding-top:1.25rem !important;}
 @media(max-width:680px){[data-testid="stMainBlockContainer"], [data-testid="stMain"] .block-container {padding-top:.65rem !important;}}
 </style>""", unsafe_allow_html=True)
-st.title('송파구 착한가격업소 지도')
+# Responsive banner, with a safe title fallback if the asset is not present.
+banner_path = pathlib.Path(__file__).resolve().parent / 'songpa-banner.webp'
+if banner_path.is_file():
+    import base64
+    banner_data = base64.b64encode(banner_path.read_bytes()).decode('ascii')
+    st.markdown(
+        '<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">송파구 착한가격업소 지도</h1>'
+        '<img src="data:image/webp;base64,' + banner_data + '" alt="송파구 착한가격업소. 우리 동네 착한가격업소를 지도에서 확인하세요." style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:8px">',
+        unsafe_allow_html=True,
+    )
+else:
+    st.title('송파구 착한가격업소 지도')
 st.caption('서울시 착한가격업소 현황 제공 파일 기준')
 shops=json.loads((pathlib.Path(__file__).parent/'shops.json').read_text(encoding='utf-8'))
 def secret(name):
