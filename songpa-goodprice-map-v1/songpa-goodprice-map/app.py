@@ -7,8 +7,8 @@ st.markdown("""<style>
 [data-testid="stHeader"] {background-color:rgba(250,247,240,.94) !important;}
 [data-testid="stAppViewContainer"] h1 {color:#24332B !important;}
 [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"], [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] p {color:#33443B !important;}
-[data-testid="stMainBlockContainer"], [data-testid="stMain"] .block-container {padding-top:1.25rem !important;}
-@media(max-width:680px){[data-testid="stMainBlockContainer"], [data-testid="stMain"] .block-container {padding-top:.65rem !important;}}
+[data-testid="stMainBlockContainer"], [data-testid="stMain"] .block-container {padding-top:4rem !important;}
+@media(max-width:680px){[data-testid="stMainBlockContainer"], [data-testid="stMain"] .block-container {padding-top:3.75rem !important;}}
 </style>""", unsafe_allow_html=True)
 # Responsive banner, with a safe title fallback if the asset is not present.
 banner_dir = pathlib.Path(__file__).resolve().parent
